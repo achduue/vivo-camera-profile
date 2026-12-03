@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>vivo 相机机型切换</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;padding:16px 14px 40px;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;
+       background:#101114;color:#e9eaee}
+  h1{font-size:19px;margin:4px 0 6px;font-weight:650}
+  .sub{color:#8b8f99;font-size:12.5px;margin-bottom:14px;line-height:1.5}
+  .status{display:flex;gap:10px;align-items:center;background:#1a1c21;border:1px solid #262930;
+          border-radius:12px;padding:10px 12px;margin-bottom:16px;font-size:13px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#3ddc84;flex:none}
+  .dot.off{background:#7a7f8a}
+  .status b{font-weight:600}
+  h2{font-size:13px;color:#9aa0ad;font-weight:600;margin:18px 0 8px;letter-spacing:.02em}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  button{appearance:none;border:1px solid #2a2e36;background:#191b20;color:#e9eaee;
+         border-radius:12px;padding:12px 10px;text-align:left;font-size:14px;line-height:1.35}
+  button:active{background:#22252c}
+  button .code{display:block;font-size:12px;color:#8b8f99;margin-top:3px}
+  button.on{border-color:#3ddc84;background:#16211a}
+  button.off{border-color:#5a2a2a;background:#201617;color:#ffb4b4}
+  .wide{grid-column:1/-1}
+  #msg{margin-top:14px;font-size:12.5px;color:#9aa0ad;white-space:pre-wrap;min-height:18px}
+  .brand{display:inline-block;border:1px solid #2a2e36;color:#8b8f99;font-size:11px;padding:2px 7px;
+         border-radius:999px;margin-left:8px;vertical-align:2px}
+</style>
+</head>
+<body>
+<h1>vivo 相机机型特性切换<span class="brand">one-tap</span></h1>
+<div class="sub">点一下即切换 <code>ro.product.model.bbk</code>，相机重开生效。<br>不同代号 = 不同的相机功能集，硬件不支持的模式可能无效。</div>
+
+<div class="status"><span id="dot" class="dot"></span><span id="state">读取中…</span></div>
+
+<h2>推荐</h2>
+<div class="grid">
+  <button data-code="PD2458" class="wide">X200s（CCD / 人像配方 / 5000万高像素）<span class="code">PD2458</span></button>
+</div>
+
+<h2>特色玩法</h2>
+<div class="grid">
+  <button data-code="PD2456">蔡司色彩 + 一拍得胶片<span class="code">PD2456</span></button>
+  <button data-code="PD2465">微电影 + 实况<span class="code">PD2465</span></button>
+  <button data-code="PD2436">电影人像<span class="code">PD2436</span></button>
+  <button data-code="PD2505">文档矫正 + 微距<span class="code">PD2505</span></button>
+</div>
+
+<h2>其他（模式较精简）</h2>
+<div class="grid">
+  <button data-code="PD2415">通用 A<span class="code">PD2415</span></button>
+  <button data-code="PD2445">高清人像 A<span class="code">PD2445</span></button>
+  <button data-code="PD2452">高清人像 B<span class="code">PD2452</span></button>
+  <button data-code="PD2453">高清人像 C<span class="code">PD2453</span></button>
+  <button data-code="PD2463">高清人像 D<span class="code">PD2463</span></button>
+</div>
+
+<h2>开关</h2>
+<div class="grid">
+  <button id="off" class="off wide">关闭并还原（PD2419）</button>
+</div>
+
+<div id="msg"></div>
+
+<script>
+const base = "/data/adb/modules/vivo_camera_profile";
+const api = window.ksu || window.kernelsu || null;
+
+async function sh(cmd){
+  if (api && api.exec) {
+    try { const r = await api.exec(cmd, {}); return ((r && (r.stdout || "")) + (r && r.stderr ? "\n" + r.stderr : "")).trim(); }
+    catch(e){ return "exec 失败: " + e; }
+  }
+  return "当前环境没有 WebUI 桥接（请用 KernelSU 管理器打开）";
+}
+function toast(t){ try{ (api && api.toast) ? api.toast(t) : null; }catch(e){} }
+function say(t){ document.getElementById("msg").textContent = t; }
+
+async function refresh(){
+  const out = await sh("sh " + base + "/scripts/webui-status.sh");
+  const m = {}; out.split("\n").forEach(l => { const i = l.indexOf("="); if(i>0) m[l.slice(0,i)] = l.slice(i+1); });
+  const on = m.state === "on";
+  document.getElementById("dot").className = "dot" + (on ? "" : " off");
+  document.getElementById("state").innerHTML = on
+    ? "已开启 · 当前 <b>" + (m.current||"?") + "</b>"
+    : "已关闭 · 当前 <b>" + (m.current||"?") + "</b>";
+  document.querySelectorAll("button[data-code]").forEach(b => {
+    b.classList.toggle("on", on && b.dataset.code === m.target);
+  });
+}
+
+document.querySelectorAll("button[data-code]").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const code = btn.dataset.code;
+    say("正在切换到 " + code + " …");
+    const out = await sh("sh " + base + "/scripts/webui-apply.sh " + code);
+    say(out); toast(out);
+    await refresh();
+  });
+});
+
+document.getElementById("off").addEventListener("click", async () => {
+  say("正在关闭…");
+  const out = await sh("sh " + base + "/scripts/webui-off.sh");
+  say(out); toast(out);
+  await refresh();
+});
+
+refresh();
+</script>
+</body>
+</html>

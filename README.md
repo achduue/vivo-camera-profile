@@ -31,6 +31,14 @@ Class.forName("com.android.camera.featureconfig.FeatureConfig_meat_" + project);
 | PD2458 | vivo X200s |
 | PD2458F_EX | 同系列变体 |
 
+## 界面点选（WebUI，v1.3.0+）
+
+模块内置 `webroot/index.html`，KernelSU 管理器里模块卡片会出现「打开」按钮：
+点开后是一组配置按钮（推荐 / 特色玩法 / 其他 / 关闭并还原），点一下即切换，
+顶部实时显示当前启用的代号。
+
+「执行」按钮仍然保留：每点一次循环切到下一个配置。
+
 ## 安装
 
 把 `build.sh` 生成（或 Release 里提供）的 zip 装进 KernelSU / Magisk：
