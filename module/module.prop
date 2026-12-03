@@ -1,6 +1,6 @@
 id=vivo_camera_profile
 name=vivo 相机机型特性切换（可复用）
-version=v1.2.0
-versionCode=3
+version=v1.3.0
+versionCode=4
 author=achduue
 description=把 ro.product.model.bbk 指向任意 vivo 机型代号，让相机加载对应 FeatureConfig_meat_<代号>（例如 PD2458=X200s，解锁 CCD/人像配方/5000万高像素）。默认关闭，可一键切换与还原。

@@ -2,6 +2,12 @@
 
 切换 `ro.product.model.bbk` 以加载不同机型的相机特性配置（例如 PD2458 = X200s，可解锁 CCD 风格）。
 
+## 使用方法
+
+- **界面点选**：管理器里点模块卡片的「打开」，在面板里直接选机型（推荐 / 特色玩法 / 其他 / 关闭并还原）
+- **执行按钮**：每点一次循环切换下一个配置
+- **命令行**：`scripts/set-target.sh PD2458`、`scripts/status.sh`、`scripts/disable.sh`
+
 ## 免责声明
 
 本项目仅供个人学习与技术研究。修改系统属性可能影响系统稳定性、OTA、完整性校验、
@@ -9,9 +15,3 @@
 安装即表示你已理解并自行承担全部风险；出问题可通过管理器禁用模块或
 `scripts/disable.sh` 还原。本项目与 vivo 官方无关，未分发任何厂商私有代码。
 作者不对使用本项目造成的任何损失负责。
-
-## 使用
-
-- 管理器里点「执行」按钮一键开/关（会自动重启相机进程）
-- 或命令行：`scripts/enable.sh` / `scripts/disable.sh` / `scripts/set-target.sh PD2458`
-- 日志：`action.log`、`run.log`

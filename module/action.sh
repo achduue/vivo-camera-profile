@@ -1,26 +1,31 @@
 #!/system/bin/sh
-# 模块「执行」按钮：一键切换 开/关
 MODDIR=${0%/*}
 . "$MODDIR/config.conf" 2>/dev/null
 [ -n "$PROP" ] || PROP=ro.product.model.bbk
-[ -n "$TARGET" ] || TARGET=PD2458
-LOG="$MODDIR/action.log"
-log() { echo "$(date '+%m-%d %H:%M:%S') $*" >> "$LOG"; }
-
+LIST="PD2458 PD2456 PD2465 PD2436 PD2505 PD2415 PD2445 PD2452 PD2453 PD2463"
 if [ -f "$MODDIR/ENABLE" ]; then
-  # 当前开启 → 关闭并还原
-  rm -f "$MODDIR/ENABLE"
-  ORIG=PD2419
-  [ -f "$MODDIR/original.txt" ] && ORIG=$(cat "$MODDIR/original.txt")
-  command -v resetprop >/dev/null 2>&1 && resetprop -n "$PROP" "$ORIG"
-  am force-stop com.android.camera 2>/dev/null
-  log "disabled -> $PROP=$ORIG"
-  echo "已关闭，已还原 $PROP=$ORIG（相机请重新打开）"
+  CUR=$(getprop "$PROP")
+  NEXT=""
+  for c in $LIST; do
+    if [ "$c" = "$CUR" ]; then
+      NEXT=$(echo "$LIST" | tr ' ' '\n' | grep -A1 "^$c$" | tail -1)
+      [ "$NEXT" = "$c" ] && NEXT=""
+      break
+    fi
+  done
+  if [ -z "$NEXT" ]; then
+    rm -f "$MODDIR/ENABLE"
+    ORIG=PD2419; [ -f "$MODDIR/original.txt" ] && ORIG=$(cat "$MODDIR/original.txt")
+    resetprop -n "$PROP" "$ORIG"; am force-stop com.android.camera
+    echo "已关闭，还原 $PROP=$ORIG"
+  else
+    sed -i "s/^TARGET=.*/TARGET=$NEXT/" "$MODDIR/config.conf"
+    resetprop -n "$PROP" "$NEXT"; am force-stop com.android.camera
+    echo "已切换到 $NEXT（再点一次试下一个）"
+  fi
 else
-  # 当前关闭 → 开启
+  . "$MODDIR/config.conf"
   touch "$MODDIR/ENABLE"
-  command -v resetprop >/dev/null 2>&1 && resetprop -n "$PROP" "$TARGET"
-  am force-stop com.android.camera 2>/dev/null
-  log "enabled -> $PROP=$TARGET"
-  echo "已开启，$PROP=$TARGET（相机请重新打开，人像→风格→个性 可见 CCD）"
+  resetprop -n "$PROP" "$TARGET"; am force-stop com.android.camera
+  echo "已开启：$PROP=$TARGET"
 fi
