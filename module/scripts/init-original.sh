@@ -1,6 +1,6 @@
 #!/system/bin/sh
-# 首次使用前记录原始值，便于精确还原
+# 记录原始值，便于精确还原
 MODDIR=$(cd "$(dirname "$0")/.." && pwd)
-. "$MODDIR/config.conf"
-CUR=$(getprop "$PROP")
-[ -n "$CUR" ] && echo "$CUR" > "$MODDIR/original.txt" && echo "已记录原始值: $CUR"
+. "$MODDIR/scripts/core.sh"
+cur=$(getprop "$(prop_name)")
+[ -n "$cur" ] && echo "$cur" > "$MODDIR/original.txt" && echo "已记录原始值: $cur"

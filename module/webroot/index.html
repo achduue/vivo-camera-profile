@@ -7,107 +7,167 @@
 <style>
   :root{color-scheme:dark}
   *{box-sizing:border-box}
-  body{margin:0;padding:16px 14px 40px;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;
-       background:#101114;color:#e9eaee}
-  h1{font-size:19px;margin:4px 0 6px;font-weight:650}
-  .sub{color:#8b8f99;font-size:12.5px;margin-bottom:14px;line-height:1.5}
-  .status{display:flex;gap:10px;align-items:center;background:#1a1c21;border:1px solid #262930;
-          border-radius:12px;padding:10px 12px;margin-bottom:16px;font-size:13px}
-  .dot{width:9px;height:9px;border-radius:50%;background:#3ddc84;flex:none}
-  .dot.off{background:#7a7f8a}
-  .status b{font-weight:600}
-  h2{font-size:13px;color:#9aa0ad;font-weight:600;margin:18px 0 8px;letter-spacing:.02em}
+  body{margin:0;padding:18px 14px 48px;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;
+       background:#0f1013;color:#e9eaee;-webkit-tap-highlight-color:transparent}
+  h1{font-size:18px;margin:2px 0 6px;font-weight:650;letter-spacing:.01em}
+  .sub{color:#8b8f99;font-size:12.5px;line-height:1.55;margin:0 0 14px}
+  .panel{background:#17191e;border:1px solid #24272e;border-radius:14px;padding:12px 13px;margin-bottom:16px}
+  .row{display:flex;align-items:center;gap:9px;font-size:13.5px}
+  .row+.row{margin-top:8px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#5b606b;flex:none;transition:background .2s}
+  .dot.on{background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.12)}
+  .muted{color:#8b8f99}
+  .mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+  h2{font-size:12.5px;color:#9aa0ad;font-weight:600;margin:18px 0 9px;letter-spacing:.03em}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  button{appearance:none;border:1px solid #2a2e36;background:#191b20;color:#e9eaee;
-         border-radius:12px;padding:12px 10px;text-align:left;font-size:14px;line-height:1.35}
-  button:active{background:#22252c}
-  button .code{display:block;font-size:12px;color:#8b8f99;margin-top:3px}
-  button.on{border-color:#3ddc84;background:#16211a}
-  button.off{border-color:#5a2a2a;background:#201617;color:#ffb4b4}
+  .btn{appearance:none;text-align:left;border:1px solid #2a2e36;background:#191b20;color:#e9eaee;
+       border-radius:13px;padding:12px 11px;font-size:14px;line-height:1.35;transition:border-color .15s,background .15s}
+  .btn:active{background:#22252c}
+  .btn .code{display:block;color:#878c97;font-size:11.5px;margin-top:4px;font-family:ui-monospace,Menlo,monospace}
+  .btn.on{border-color:#3ddc84;background:#152219}
+  .btn.off{border-color:#5c2b2b;background:#1f1516;color:#ffb9b9}
+  .btn[disabled]{opacity:.45}
   .wide{grid-column:1/-1}
-  #msg{margin-top:14px;font-size:12.5px;color:#9aa0ad;white-space:pre-wrap;min-height:18px}
-  .brand{display:inline-block;border:1px solid #2a2e36;color:#8b8f99;font-size:11px;padding:2px 7px;
-         border-radius:999px;margin-left:8px;vertical-align:2px}
+  #msg{margin-top:14px;font-size:12.5px;color:#9aa0ad;white-space:pre-wrap;min-height:18px;line-height:1.5}
+  .foot{margin-top:22px;display:flex;gap:10px}
+  .ghost{flex:1;background:transparent;border:1px solid #2a2e36;color:#b9bec9;border-radius:12px;padding:10px;font-size:13px}
 </style>
 </head>
 <body>
-<h1>vivo 相机机型特性切换<span class="brand">one-tap</span></h1>
-<div class="sub">点一下即切换 <code>ro.product.model.bbk</code>，相机重开生效。<br>不同代号 = 不同的相机功能集，硬件不支持的模式可能无效。</div>
+<h1>vivo 相机机型特性切换</h1>
+<p class="sub">点一下切换 <span class="mono">ro.product.model.bbk</span>，相机会加载对应机型的配置。<br>
+不同代号对应不同功能集，硬件不支持的模式可能无效。</p>
 
-<div class="status"><span id="dot" class="dot"></span><span id="state">读取中…</span></div>
+<div class="panel">
+  <div class="row"><span id="dot" class="dot"></span><span id="state" class="muted">读取中…</span></div>
+  <div class="row"><span class="muted">当前属性</span><span id="cur" class="mono">-</span></div>
+</div>
 
 <h2>推荐</h2>
 <div class="grid">
-  <button data-code="PD2458" class="wide">X200s（CCD / 人像配方 / 5000万高像素）<span class="code">PD2458</span></button>
+  <button class="btn wide" data-code="PD2458">X200s · CCD / 人像配方 / 5000万高像素<span class="code">PD2458</span></button>
 </div>
 
 <h2>特色玩法</h2>
 <div class="grid">
-  <button data-code="PD2456">蔡司色彩 + 一拍得胶片<span class="code">PD2456</span></button>
-  <button data-code="PD2465">微电影 + 实况<span class="code">PD2465</span></button>
-  <button data-code="PD2436">电影人像<span class="code">PD2436</span></button>
-  <button data-code="PD2505">文档矫正 + 微距<span class="code">PD2505</span></button>
+  <button class="btn" data-code="PD2456">蔡司色彩 + 一拍得胶片<span class="code">PD2456</span></button>
+  <button class="btn" data-code="PD2465">微电影 + 实况<span class="code">PD2465</span></button>
+  <button class="btn" data-code="PD2436">电影人像<span class="code">PD2436</span></button>
+  <button class="btn" data-code="PD2505">文档矫正 + 微距<span class="code">PD2505</span></button>
 </div>
 
 <h2>其他（模式较精简）</h2>
 <div class="grid">
-  <button data-code="PD2415">通用 A<span class="code">PD2415</span></button>
-  <button data-code="PD2445">高清人像 A<span class="code">PD2445</span></button>
-  <button data-code="PD2452">高清人像 B<span class="code">PD2452</span></button>
-  <button data-code="PD2453">高清人像 C<span class="code">PD2453</span></button>
-  <button data-code="PD2463">高清人像 D<span class="code">PD2463</span></button>
+  <button class="btn" data-code="PD2415">通用<span class="code">PD2415</span></button>
+  <button class="btn" data-code="PD2445">高清人像 A<span class="code">PD2445</span></button>
+  <button class="btn" data-code="PD2452">高清人像 B<span class="code">PD2452</span></button>
+  <button class="btn" data-code="PD2453">高清人像 C<span class="code">PD2453</span></button>
+  <button class="btn" data-code="PD2463">高清人像 D<span class="code">PD2463</span></button>
 </div>
 
 <h2>开关</h2>
 <div class="grid">
-  <button id="off" class="off wide">关闭并还原（PD2419）</button>
+  <button id="off" class="btn off wide">关闭并还原原始机型（PD2419）</button>
 </div>
 
 <div id="msg"></div>
+<div class="foot"><button id="refresh" class="ghost">刷新状态</button></div>
 
 <script>
-const base = "/data/adb/modules/vivo_camera_profile";
-const api = window.ksu || window.kernelsu || null;
+"use strict";
+const BASE = "/data/adb/modules/vivo_camera_profile/scripts";
+const bridge = window.ksu || window.kernelsu || null;
+const $ = id => document.getElementById(id);
+
+/* KernelSU WebUI：ksu.exec(cmd, optionsJsonString, callbackName)，
+   native 侧回调 window[callbackName](errno, stdout, stderr)。 */
+function execRaw(cmd, opts){
+  return new Promise((resolve, reject) => {
+    if (!bridge || typeof bridge.exec !== "function") {
+      reject(new Error("当前环境没有 KernelSU WebUI 桥接，请从管理器打开"));
+      return;
+    }
+    const name = "cb_" + Date.now().toString(36) + Math.random().toString(36).slice(2);
+    let done = false;
+    window[name] = (errno, stdout, stderr) => {
+      done = true;
+      delete window[name];
+      resolve({ errno: errno, stdout: stdout || "", stderr: stderr || "" });
+    };
+    try {
+      bridge.exec(cmd, JSON.stringify(opts || {}), name);
+    } catch (e) {
+      delete window[name];
+      reject(e);
+    }
+    setTimeout(() => { if(!done){ delete window[name]; reject(new Error("执行超时")); } }, 15000);
+  });
+}
 
 async function sh(cmd){
-  if (api && api.exec) {
-    try { const r = await api.exec(cmd, {}); return ((r && (r.stdout || "")) + (r && r.stderr ? "\n" + r.stderr : "")).trim(); }
-    catch(e){ return "exec 失败: " + e; }
-  }
-  return "当前环境没有 WebUI 桥接（请用 KernelSU 管理器打开）";
+  const r = await execRaw(cmd, {});
+  const out = (r.stdout || "").trim();
+  if (r.errno !== 0 && !out) throw new Error((r.stderr || "执行失败").trim());
+  return out;
 }
-function toast(t){ try{ (api && api.toast) ? api.toast(t) : null; }catch(e){} }
-function say(t){ document.getElementById("msg").textContent = t; }
+
+function toast(t){ try { bridge && bridge.toast && bridge.toast(t); } catch(e){} }
+function say(t){ $("msg").textContent = t || ""; }
+
+function setBusy(busy){
+  document.querySelectorAll("button").forEach(b => { b.disabled = busy; });
+}
 
 async function refresh(){
-  const out = await sh("sh " + base + "/scripts/webui-status.sh");
-  const m = {}; out.split("\n").forEach(l => { const i = l.indexOf("="); if(i>0) m[l.slice(0,i)] = l.slice(i+1); });
-  const on = m.state === "on";
-  document.getElementById("dot").className = "dot" + (on ? "" : " off");
-  document.getElementById("state").innerHTML = on
-    ? "已开启 · 当前 <b>" + (m.current||"?") + "</b>"
-    : "已关闭 · 当前 <b>" + (m.current||"?") + "</b>";
-  document.querySelectorAll("button[data-code]").forEach(b => {
-    b.classList.toggle("on", on && b.dataset.code === m.target);
-  });
+  try {
+    const out = await sh("sh " + BASE + "/webui-status.sh");
+    const kv = {};
+    out.split("\n").forEach(line => {
+      const i = line.indexOf("=");
+      if (i > 0) kv[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+    });
+    const on = kv.state === "on";
+    $("dot").classList.toggle("on", on);
+    $("state").textContent = on ? "已开启" : "已关闭";
+    $("state").classList.toggle("muted", !on);
+    $("cur").textContent = kv.current || "-";
+    document.querySelectorAll("button[data-code]").forEach(b => {
+      b.classList.toggle("on", on && b.dataset.code === kv.target);
+    });
+    say("");
+  } catch (e) {
+    $("dot").classList.remove("on");
+    $("state").textContent = "无法读取状态";
+    $("cur").textContent = "-";
+    say(String(e.message || e));
+  }
 }
 
-document.querySelectorAll("button[data-code]").forEach(btn => {
-  btn.addEventListener("click", async () => {
-    const code = btn.dataset.code;
-    say("正在切换到 " + code + " …");
-    const out = await sh("sh " + base + "/scripts/webui-apply.sh " + code);
+async function apply(code){
+  setBusy(true); say("正在切换到 " + code + " …");
+  try {
+    const out = await sh("sh " + BASE + "/webui-apply.sh " + code);
     say(out); toast(out);
-    await refresh();
-  });
+  } catch (e) { say(String(e.message || e)); }
+  setBusy(false);
+  await refresh();
+}
+
+document.querySelectorAll("button[data-code]").forEach(b => {
+  b.addEventListener("click", () => apply(b.dataset.code));
 });
 
-document.getElementById("off").addEventListener("click", async () => {
-  say("正在关闭…");
-  const out = await sh("sh " + base + "/scripts/webui-off.sh");
-  say(out); toast(out);
+$("off").addEventListener("click", async () => {
+  setBusy(true); say("正在关闭…");
+  try {
+    const out = await sh("sh " + BASE + "/webui-off.sh");
+    say(out); toast(out);
+  } catch (e) { say(String(e.message || e)); }
+  setBusy(false);
   await refresh();
 });
+
+$("refresh").addEventListener("click", () => { say(""); refresh(); });
 
 refresh();
 </script>
