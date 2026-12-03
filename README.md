@@ -98,6 +98,10 @@ affect system stability, OTA updates, integrity checks, banking/payment apps and
 No warranty of any kind; use at your own risk. Not affiliated with vivo. The author is not liable
 for any damage or loss caused by using this project.
 
+## 更新记录
+
+见 [CHANGELOG.md](CHANGELOG.md)。
+
 ## 许可
 
 MIT
