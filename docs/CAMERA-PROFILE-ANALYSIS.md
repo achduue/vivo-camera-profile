@@ -1,4 +1,4 @@
-# 逆向记录：vivo 相机如何选择机型特性
+# 学习分析：vivo 相机如何选择机型特性
 
 目标：让 X200 Pro mini（PD2419）用上 X200s（PD2458）的相机特性。
 
@@ -10,18 +10,18 @@
 | 改 `/odm/etc/camera/CameraConfig_PD2419.xml`（并入 PD2458 的 SCENE_BOKEH_HIGH_RES 等） | UI 无变化 | 那是 HAL 多帧调校，不是功能开关 |
 | 改 `ro.product.device/name`、`ro.boot.vivo.hardware.pcb.detect`，重启 camera 服务 | UI 无变化 | 不是判定入口；`Build.DEVICE` 等在 Zygote 启动时已缓存 |
 
-## 2. 从 APK 找判定入口
+## 2. 从相机应用里找判定入口
 
 相机 APK：`/system/app/VivoCamera/VivoCamera.apk`（约 392 MB，7 个 dex）。
 
-用 Python + androguard 解析 dex：
+用 Python + androguard 解析 dex 字节码：
 
 1. 搜功能标识：`STYLE_ID_CCD_VINTAGE_REAR`、`STYLE_ID_FLASH_PORTRAIT`
    → 命中 `com.android.camera.featureprocessor.IMeatKeys$FirstPageName`
 2. 顺引用找到风格集合：`StyleDataBase.BACK_PORTRAIT_FLASH_PORTRAIT_SET` 等
 3. 继续向上：每个机型一个 `FeatureConfig_meat_<代号>` 类
    （`FeatureConfig_meat_PD2419`、`FeatureConfig_meat_PD2458`……）
-4. 反汇编 `FeatureConfig.generate()`，看到：
+4. 查看 `FeatureConfig.generate()` 的字节码，可以看到：
 
 ```
 SystemProperties.get("ro.product.model.bbk", "unknown")

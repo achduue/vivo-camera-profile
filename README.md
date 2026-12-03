@@ -21,7 +21,7 @@ Class.forName("com.android.camera.featureconfig.FeatureConfig_meat_" + project);
 属性值是机型代号，拼接成配置类名后反射实例化，决定相机有哪些模式/风格/配方。
 把代号指向别的机型，就借用那台机器的特性配置。
 
-详细逆向过程见 [docs/REVERSE-ENGINEERING.md](docs/REVERSE-ENGINEERING.md)。
+实现原理与学习分析见 [docs/CAMERA-PROFILE-ANALYSIS.md](docs/CAMERA-PROFILE-ANALYSIS.md)。
 
 ## 已知代号
 
