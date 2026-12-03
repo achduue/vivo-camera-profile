@@ -73,6 +73,23 @@ su -c 'resetprop -n ro.product.model.bbk PD2419; am force-stop com.android.camer
 - 不要顺手改 `ro.product.device` / `ro.build.fingerprint`，会影响 OTA 与完整性校验，且对相机无效（已验证）。
 - 已实测：想开 4K LIVE 不行——本机没有该能力入口，配置层打不开。
 
+## 免责声明
+
+> 本项目仅供**个人学习与技术研究**使用。
+
+- 修改系统属性可能导致设备不稳定、个别功能异常，甚至需要重装系统；**使用前请确认你能自行恢复**（至少知道如何回滚属性 / 进入管理器禁用模块 / 重刷固件）。
+- 可能会影响 OTA 升级、系统完整性校验、Play Integrity、银行/支付类应用以及 vivo 官方服务；由此产生的问题由使用者自行承担。
+- 不同机型、不同系统版本的相机实现可能不同，本项目不保证在任意设备上可用或效果一致（可能出现模式不可用、黑屏、相机异常）。
+- 本项目与 vivo 官方无关，未包含或分发任何 vivo 私有代码或资源，仅通过公开可见的系统属性切换机型代号。
+- 作者不对因使用本项目造成的任何直接或间接损失负责。**下载、安装即表示你已理解并接受上述风险。**
+
+## Disclaimer
+
+This project is for **personal study and research only**. It changes a system property and may
+affect system stability, OTA updates, integrity checks, banking/payment apps and vendor services.
+No warranty of any kind; use at your own risk. Not affiliated with vivo. The author is not liable
+for any damage or loss caused by using this project.
+
 ## 许可
 
 MIT
