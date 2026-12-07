@@ -104,4 +104,4 @@ for any damage or loss caused by using this project.
 
 ## 许可
 
-MIT
+GPL-3.0
