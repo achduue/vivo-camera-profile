@@ -3,7 +3,7 @@
 通过覆盖一个系统属性，让 vivo 相机加载**另一台机型**的特性配置。
 
 实测：vivo X200 Pro mini（PD2419）→ 设为 `PD2458`（X200s）后，相机出现
-**CCD 风格**、人像配方、5000 万高像素、风光与夜景等 X200s 特性。
+**CCD 风格**、人像配方、风光与夜景等 X200s 特性（**高像素模式不可用**）。
 
 > 只改属性，不改 APK、不碰系统分区，可一键还原。
 
@@ -27,7 +27,7 @@ Class.forName("com.android.camera.featureconfig.FeatureConfig_meat_" + project);
 
 | 代号 | 机型 | 说明 |
 |---|---|---|
-| PD2458 | vivo X200s | 模块开启：CCD 风格、人像配方、5000 万高像素等 |
+| PD2458 | vivo X200s | 模块开启：CCD 风格、人像配方等（高像素模式不可用） |
 | PD2419 | vivo X200 Pro mini | 原生配置（本机原值）：切回即还原并关闭开机覆盖 |
 
 模块只在这两种模式之间切换，不提供其他机型代号。
@@ -83,6 +83,7 @@ su -c 'rm -f /data/adb/modules/vivo_camera_profile/ENABLE; resetprop -n ro.produ
 - 该属性全局可见，其他读它的应用也会识别成目标机型。
 - 不同机型硬件不同，某些模式可能不可用、黑屏或效果异常。
 - 不要顺手改 `ro.product.device` / `ro.build.fingerprint`，会影响 OTA 与完整性校验，且对相机无效（已验证）。
+- 高像素（5000 万）模式不可用：即使切到 X200s 配置也无法启用。
 - 已实测：想开 4K LIVE 不行——本机没有该能力入口，配置层打不开。
 
 ## 免责声明

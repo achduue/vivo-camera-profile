@@ -58,5 +58,6 @@ KernelSU / Magisk 模块在 `post-fs-data.sh` 里 `resetprop` 写入，带 `ENAB
 
 ## 6. 未能实现
 
-4K LIVE：APK 里有 `4K动态`、`4K LIVE` 等文案，但本机没有任何入口，
+- 高像素（5000 万）模式：切到 X200s 配置后仍不可用。
+- 4K LIVE：APK 里有 `4K动态`、`4K LIVE` 等文案，但本机没有任何入口，
 换 X200s 配置也不出现 —— 属于硬件/能力限制，配置层打不开。

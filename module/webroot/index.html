@@ -30,6 +30,7 @@
   .btn.on{border-color:#3ddc84;background:#152219}
   .btn[disabled]{opacity:.45}
   .wide{grid-column:1/-1}
+  .note{color:#9aa0ad;font-size:12px;line-height:1.55;margin:10px 2px 0}
   #msg{margin-top:14px;font-size:12.5px;color:#9aa0ad;white-space:pre-wrap;min-height:18px;line-height:1.5}
   .foot{margin-top:22px;display:flex;gap:10px}
   .ghost{flex:1;background:transparent;border:1px solid #2a2e36;color:#b9bec9;border-radius:12px;padding:10px;font-size:13px}
@@ -48,9 +49,10 @@
 
 <h2>机型</h2>
 <div class="grid">
-  <button class="btn wide" data-profile="x200s">vivo X200s · CCD / 人像配方 / 5000万高像素<span class="code">PD2458 · 开启后开机自动保持</span></button>
+  <button class="btn wide" data-profile="x200s">vivo X200s · CCD / 人像配方<span class="code">PD2458 · 开启后开机自动保持</span></button>
   <button class="btn wide" data-profile="mini">vivo X200 Pro mini · 原生配置<span class="code">PD2419 · 还原原生并关闭开机覆盖</span></button>
 </div>
+<p class="note">注：高像素（5000 万）模式不可用。</p>
 
 <div id="msg"></div>
 <div class="foot"><button id="refresh" class="ghost">刷新状态</button></div>

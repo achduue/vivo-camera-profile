@@ -1,6 +1,6 @@
 id=vivo_camera_profile
 name=vivo 相机机型切换（X200s / X200 Pro mini）
-version=v1.4.0
-versionCode=6
+version=v1.4.1
+versionCode=7
 author=achduue
-description=只在 vivo X200s（PD2458）与 vivo X200 Pro mini（PD2419，原生）之间切换 ro.product.model.bbk，让相机加载对应机型的 FeatureConfig_meat_<代号>。切到 X200s 可解锁 CCD 风格、人像配方、5000 万高像素；切回 X200 Pro mini 即还原原生。
+description=只在 vivo X200s（PD2458）与 vivo X200 Pro mini（PD2419，原生）之间切换 ro.product.model.bbk，让相机加载对应机型的 FeatureConfig_meat_<代号>。切到 X200s 可解锁 CCD 风格、人像配方等；高像素（5000 万）模式不可用；切回 X200 Pro mini 即还原原生。
