@@ -41,6 +41,9 @@ su -c 'am force-stop com.android.camera'
 
 打开相机 → 人像 → 风格 → 个性：出现 CCD。
 
+> 以上只是临时验证；要持久生效或还原，请用模块的 `set-target.sh x200s` / `set-target.sh mini`
+> （会同时管理 `ENABLE`）。只手动 `resetprop` 还原而不删 `ENABLE`，下次开机会再次写成 PD2458。
+
 ## 4. 为什么改别的属性无效
 
 `Build.DEVICE`、`Build.MODEL` 这类常量在 Zygote 启动时就从属性缓存进 `Build` 类，
@@ -49,8 +52,9 @@ su -c 'am force-stop com.android.camera'
 
 ## 5. 持久化
 
-KernelSU / Magisk 模块在 `post-fs-data.sh` 里 `resetprop` 写入，带 `ENABLE` 开关；
-`action.sh` 供管理器「执行」按钮一键切换。
+KernelSU / Magisk 模块在 `post-fs-data.sh` 里 `resetprop` 写入，带 `ENABLE` 开关：
+`ENABLE` 存在 = 开机保持 X200s（PD2458）；切回 X200 Pro mini（PD2419）会删除 `ENABLE`。
+`action.sh` 供管理器「执行」按钮在两种机型间互切，WebUI 供 KernelSU 面板点选。
 
 ## 6. 未能实现
 

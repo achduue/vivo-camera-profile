@@ -23,21 +23,21 @@ Class.forName("com.android.camera.featureconfig.FeatureConfig_meat_" + project);
 
 实现原理与学习分析见 [docs/CAMERA-PROFILE-ANALYSIS.md](docs/CAMERA-PROFILE-ANALYSIS.md)。
 
-## 已知代号
+## 支持的机型
 
-| 代号 | 机型 |
-|---|---|
-| PD2419 | vivo X200 Pro mini |
-| PD2458 | vivo X200s |
-| PD2458F_EX | 同系列变体 |
+| 代号 | 机型 | 说明 |
+|---|---|---|
+| PD2458 | vivo X200s | 模块开启：CCD 风格、人像配方、5000 万高像素等 |
+| PD2419 | vivo X200 Pro mini | 原生配置（本机原值）：切回即还原并关闭开机覆盖 |
 
-## 界面点选（WebUI，v1.3.0+）
+模块只在这两种模式之间切换，不提供其他机型代号。
+
+## 界面点选（WebUI，KernelSU）
 
 模块内置 `webroot/index.html`，KernelSU 管理器里模块卡片会出现「打开」按钮：
-点开后是一组配置按钮（推荐 / 特色玩法 / 其他 / 关闭并还原），点一下即切换，
-顶部实时显示当前启用的代号。
-
-「执行」按钮仍然保留：每点一次循环切到下一个配置。
+点开后只有两个机型按钮（vivo X200s / vivo X200 Pro mini），点一下即切换，
+顶部实时显示当前实际生效的机型与属性值。状态不一致时（例如旧版本升级残留）会显示提示。
+Magisk 管理器没有 WebUI 面板，请用「执行」按钮或命令行。
 
 ## 安装
 
@@ -47,31 +47,35 @@ Class.forName("com.android.camera.featureconfig.FeatureConfig_meat_" + project);
 bash build.sh            # 生成 dist/vivo_camera_profile.zip
 ```
 
-管理器里安装 zip，然后**不用重启**，点模块卡片的「执行」按钮即可切换开关。
+管理器里安装或更新 zip 后**重启一次**生效；之后切换**无需重启**，
+点模块卡片的「执行」按钮（KernelSU 也可点「打开」面板）即可切换。
 
 ## 一键切换
 
 模块自带 `action.sh`，在 KernelSU / Magisk 管理器里表现为「执行」按钮：
 
-- 当前关闭 → 点击开启，写入 `ro.product.model.bbk=PD2458`
-- 当前开启 → 点击关闭，还原原始代号
+- 当前为 X200 Pro mini（原生）→ 点击切到 X200s：写入 `ro.product.model.bbk=PD2458`，创建 `ENABLE`，开机自动保持
+- 当前为 X200s → 点击切回 X200 Pro mini：还原 `PD2419`，删除 `ENABLE`，停止开机覆盖
 
-切换后会自动 `force-stop` 相机，重新打开相机生效。
+切换后会自动 `force-stop` 相机，重新打开相机生效。写入属性失败时脚本会报错并保持原状态，不会误报成功。
+若 `ENABLE` 与当前属性不一致（如旧版本升级残留），WebUI 会提示，点一下对应机型按钮即可修正。
 
 命令行等价操作：
 
 ```bash
 su -c sh /data/adb/modules/vivo_camera_profile/scripts/status.sh
-su -c sh /data/adb/modules/vivo_camera_profile/scripts/set-target.sh PD2458
-su -c sh /data/adb/modules/vivo_camera_profile/scripts/disable.sh
+su -c sh /data/adb/modules/vivo_camera_profile/scripts/set-target.sh x200s
+su -c sh /data/adb/modules/vivo_camera_profile/scripts/set-target.sh mini
 ```
+
+`set-target.sh` 只接受 `x200s` / `mini`（或 `PD2458` / `PD2419`）。
 
 ## 还原
 
 ```bash
-su -c sh /data/adb/modules/vivo_camera_profile/scripts/disable.sh
-# 或
-su -c 'resetprop -n ro.product.model.bbk PD2419; am force-stop com.android.camera'
+su -c sh /data/adb/modules/vivo_camera_profile/scripts/set-target.sh mini
+# 或（手动还原时务必同时删除 ENABLE，否则下次开机会再切回 X200s）
+su -c 'rm -f /data/adb/modules/vivo_camera_profile/ENABLE; resetprop -n ro.product.model.bbk PD2419; am force-stop com.android.camera'
 ```
 
 ## 注意

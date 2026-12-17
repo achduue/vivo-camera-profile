@@ -1,17 +1,35 @@
-# vivo 相机机型特性切换模块
+# vivo 相机机型特性切换模块（X200s / X200 Pro mini）
 
-切换 `ro.product.model.bbk` 以加载不同机型的相机特性配置（例如 PD2458 = X200s，可解锁 CCD 风格）。
+通过覆盖 `ro.product.model.bbk`，在 **vivo X200s（PD2458）** 与 **vivo X200 Pro mini（PD2419，原生）** 两种配置之间切换。
+
+## 两种模式
+
+| 模式 | 代号 | 效果 |
+|---|---|---|
+| vivo X200s | PD2458 | 加载 X200s 特性：CCD 风格、人像配方、5000 万高像素、风光与夜景等 |
+| vivo X200 Pro mini | PD2419 | 本机原生配置；同时关闭开机自动覆盖（等同还原） |
 
 ## 使用方法
 
-- **界面点选**：管理器里点模块卡片的「打开」，在面板里直接选机型（推荐 / 特色玩法 / 其他 / 关闭并还原）
-- **执行按钮**：每点一次循环切换下一个配置
-- **命令行**：`scripts/set-target.sh PD2458`、`scripts/status.sh`、`scripts/disable.sh`
+- 安装或更新模块后重启一次生效；之后切换无需重启。
+- **界面点选（KernelSU）**：在管理器里点模块卡片的「打开」，面板里只有两个机型按钮，点一下即切换。
+- **执行按钮**：在 X200s 与 X200 Pro mini 之间互切（KernelSU / Magisk 均可）。
+- **命令行**：
 
-## 免责声明
+```bash
+su -c sh /data/adb/modules/vivo_camera_profile/scripts/status.sh
+su -c sh /data/adb/modules/vivo_camera_profile/scripts/set-target.sh x200s
+su -c sh /data/adb/modules/vivo_camera_profile/scripts/set-target.sh mini
+```
 
-本项目仅供个人学习与技术研究。修改系统属性可能影响系统稳定性、OTA、完整性校验、
-银行/支付类应用与厂商服务；不同机型/系统版本效果不保证，可能出现功能异常或黑屏。
-安装即表示你已理解并自行承担全部风险；出问题可通过管理器禁用模块或
-`scripts/disable.sh` 还原。本项目与 vivo 官方无关，未分发任何厂商私有代码。
-作者不对使用本项目造成的任何损失负责。
+- 切换后会自动 `force-stop` 相机，重新打开相机生效。
+- 选择 X200s 会写入 `ENABLE`，开机时由 `post-fs-data.sh` 自动保持；切回 X200 Pro mini 会删除 `ENABLE` 并把属性还原为 `PD2419`。
+- 写入属性失败时脚本会报错并保持原状态，不会误报成功；`ENABLE` 与当前属性不一致时 WebUI 会提示。
+- `set-target.sh` 只接受 `x200s` / `mini`（或 `PD2458` / `PD2419`），其他代号会被拒绝。
+
+## 注意
+
+- 该属性全局可见，其他读取它的 App 也会看到目标机型。
+- 不同机型的硬件不同，X200s 的某些模式可能不可用或效果异常。
+- 出问题：切回 X200 Pro mini，或在管理器里禁用模块并重启；卸载模块后重启即完全还原。
+- 详细原理、风险与免责声明见仓库 README。

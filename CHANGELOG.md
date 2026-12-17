@@ -1,5 +1,23 @@
 # 更新记录
 
+## v1.4.0 — 精简为 X200s / X200 Pro mini 双机型切换
+
+**精简**
+- 只保留两种模式：vivo X200s（PD2458）与 vivo X200 Pro mini（PD2419，原生）。
+- 删除旧版中 PD2456、PD2465、PD2436、PD2505、PD2415、PD2445、PD2452、PD2453、PD2463 共 9 个其他机型切换。
+- 删除「关闭并还原」独立按钮：切回 X200 Pro mini 即还原原生并删除 `ENABLE`，不再开机覆盖。
+- WebUI 只保留两个机型按钮；`action.sh` 在两个机型之间互切。
+- 删除冗余脚本：`init-original.sh`、`enable.sh`、`disable.sh`、`webui-apply.sh`、`webui-off.sh`、`webui-status.sh`；WebUI 直接调用 `set-target.sh` / `status.sh`。
+
+**其他**
+- `set-target.sh` 只接受 `x200s` / `mini`（或 `PD2458` / `PD2419`），其他代号会被拒绝。
+- 配置项改为 `PROP / X200S / MINI`。
+- WebUI 状态按当前实际属性显示机型；`ENABLE` 与当前属性不一致时（如旧版本升级残留）显示提示。
+- 切换改为先写属性并回读确认，成功后才改 `ENABLE`；写入失败时返回非 0 并报错，不再误报成功。
+- WebUI 对非 0 退出码一律按失败处理，错误提示不再被刷新清掉。
+- `action.sh` / `post-fs-data.sh` 的 `MODDIR` 改为 `dirname "$0"`，相对路径调用也正确。
+- 安装/更新说明改为需重启一次生效；还原命令补充删除 `ENABLE`。
+
 ## v1.3.1 — WebUI 修复与脚本重构
 
 **修复**
