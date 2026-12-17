@@ -34,3 +34,9 @@ su -c sh /data/adb/modules/vivo_camera_profile/scripts/set-target.sh mini
 - 不同机型的硬件不同，X200s 的某些模式可能不可用或效果异常。
 - 出问题：切回 X200 Pro mini，或在管理器里禁用模块并重启；卸载模块后重启即完全还原。
 - 详细原理、风险与免责声明见仓库 README。
+
+## 闪光灯强度
+
+本模块只切换机型配置，不改变闪光灯强度。如需改变闪光灯强度（尤其是 CCD 风格下的闪光灯亮度），
+需要配合另一个项目的 LSPosed 模块 **CamCCD**：
+[vivo-camera-ccd-flash-hook](https://github.com/achduue/vivo-camera-ccd-flash-hook)。

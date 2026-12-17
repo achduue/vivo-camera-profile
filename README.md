@@ -86,6 +86,12 @@ su -c 'rm -f /data/adb/modules/vivo_camera_profile/ENABLE; resetprop -n ro.produ
 - 高像素（5000 万）模式不可用：即使切到 X200s 配置也无法启用。
 - 已实测：想开 4K LIVE 不行——本机没有该能力入口，配置层打不开。
 
+## 闪光灯强度
+
+本模块只切换相机机型配置，**不改变闪光灯强度**。如需改变闪光灯强度（尤其是 CCD 风格下的闪光灯亮度），
+需要配合另一个项目的 LSPosed 模块 **CamCCD**：
+[vivo-camera-ccd-flash-hook](https://github.com/achduue/vivo-camera-ccd-flash-hook)。
+
 ## 免责声明
 
 > 本项目仅供**个人学习与技术研究**使用。

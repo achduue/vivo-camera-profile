@@ -1,5 +1,11 @@
 # 更新记录
 
+## v1.4.2 — 注明闪光灯强度需配合 LSPosed 模块
+
+- README、模块内 README、WebUI 注明：本模块只切换机型配置，不改变闪光灯强度；
+  如需改变闪光灯强度，需配合另一个项目的 LSPosed 模块 CamCCD
+  （[vivo-camera-ccd-flash-hook](https://github.com/achduue/vivo-camera-ccd-flash-hook)）。
+
 ## v1.4.1 — 注明高像素模式不可用
 
 - WebUI、README、模块内 README、`module.prop` 移除「5000 万高像素」表述，明确标注**高像素（5000 万）模式不可用**。
